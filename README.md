@@ -285,6 +285,7 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
+npm run smoke:supabase
 ```
 
 Os testes cobrem:
@@ -299,6 +300,8 @@ Os testes cobrem:
 - QA de projeto;
 - proteção SSRF da auditoria;
 - extração e classificação do site auditado.
+
+`npm run smoke:supabase` usa `.env.local`, valida tabelas, bucket `business-media`, criação/leitura de um preview por slug e reserva da fila `agent_runs`. O script cria registros temporários e remove tudo ao final.
 
 ## O que ainda não faz parte desta fase
 
