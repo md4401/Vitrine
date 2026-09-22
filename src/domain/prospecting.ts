@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { databaseDateTimeSchema } from "./datetime";
 
 export const prospectSearchSchema = z.object({
   query: z.string().trim().min(2).max(120),
@@ -67,8 +68,8 @@ export const outreachInputSchema = z.object({
   recipient: z.string().trim().max(320).default(""),
   message: z.string().trim().min(10).max(4000),
   notes: z.string().trim().max(3000).default(""),
-  sentAt: z.string().datetime().nullable().default(null),
-  repliedAt: z.string().datetime().nullable().default(null),
+  sentAt: databaseDateTimeSchema.nullable().default(null),
+  repliedAt: databaseDateTimeSchema.nullable().default(null),
 });
 
 export const createOutreachSchema = z.object({
@@ -92,8 +93,8 @@ export const updateOutreachSchema = z.object({
 
 export const outreachRecordSchema = outreachInputSchema.extend({
   id: z.string().uuid(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  createdAt: databaseDateTimeSchema,
+  updatedAt: databaseDateTimeSchema,
 });
 
 export type ProspectSearch = z.infer<typeof prospectSearchSchema>;

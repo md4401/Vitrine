@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { databaseDateTimeSchema } from "./datetime";
 import { fieldMetadataSchema } from "./evidence";
 
 export const templateIdSchema = z.enum(["atelier", "pulso", "essencial", "sabor", "sereno", "movimento", "oficina"]);
@@ -48,8 +49,8 @@ export const siteProjectInputSchema = z.object({
 
 export const siteProjectRecordSchema = siteProjectInputSchema.extend({
   id: z.string().uuid(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  createdAt: databaseDateTimeSchema,
+  updatedAt: databaseDateTimeSchema,
 });
 
 export const projectVersionRecordSchema = z.object({
@@ -64,7 +65,7 @@ export const projectVersionRecordSchema = z.object({
   content: projectContentSchema,
   contentMetadata: fieldMetadataSchema,
   publishedUrl: z.string(),
-  createdAt: z.string().datetime(),
+  createdAt: databaseDateTimeSchema,
 });
 
 export const projectWithBusinessSchema = siteProjectRecordSchema.extend({

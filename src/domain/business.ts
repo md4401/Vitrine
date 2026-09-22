@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { databaseDateTimeSchema } from "./datetime";
 import { dataSourceSchema, fieldMetadataSchema } from "./evidence";
 
 const optionalText = z.string().trim().max(500).default("");
@@ -49,14 +50,14 @@ export const businessInputSchema = z.object({
   leadScore: z.number().int().min(0).max(100).default(0),
   leadStatus: leadStatusSchema.default("new"),
   source: dataSourceSchema.default("manual"),
-  lastResearchedAt: z.string().datetime().nullable().default(null),
+  lastResearchedAt: databaseDateTimeSchema.nullable().default(null),
   fieldMetadata: fieldMetadataSchema.default({}),
 });
 
 export const businessRecordSchema = businessInputSchema.extend({
   id: z.string().uuid(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  createdAt: databaseDateTimeSchema,
+  updatedAt: databaseDateTimeSchema,
 });
 
 export const businessListQuerySchema = z.object({

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { databaseDateTimeSchema } from "./datetime";
 
 export const websiteCheckSchema = z.object({
   code: z.string().min(1).max(80),
@@ -25,15 +26,14 @@ export const websiteAuditResultSchema = z.object({
     socialLinks: z.array(z.string().url()).max(30).default([]),
   }),
   error: z.string().max(2000).nullable().default(null),
-  auditedAt: z.string().datetime(),
+  auditedAt: databaseDateTimeSchema,
 });
 
 export const websiteAuditRecordSchema = websiteAuditResultSchema.extend({
   id: z.string().uuid(),
   businessId: z.string().uuid(),
-  createdAt: z.string().datetime(),
+  createdAt: databaseDateTimeSchema,
 });
 
 export type WebsiteAuditResult = z.infer<typeof websiteAuditResultSchema>;
 export type WebsiteAuditRecord = z.infer<typeof websiteAuditRecordSchema>;
-

@@ -6,6 +6,7 @@ import { createSiteProject, loadPublicProject, type BusinessStore, type ProjectS
 import { generateUniqueSlug, slugify } from "@/services/slug";
 import { previewToBusinessInput, previewToProjectContent, projectToPreview } from "@/services/transformations";
 import { agentRunInputSchema } from "@/domain/agent";
+import { fromProjectRow } from "@/persistence/mappers";
 
 const now = "2026-09-22T12:00:00.000Z";
 const businessId = "11111111-1111-4111-8111-111111111111";
@@ -99,6 +100,26 @@ describe("transformações", () => {
     expect(preview.templateId).toBe("sabor");
     expect(preview.primaryColor).toBe("#D64B2A");
     expect(preview.name).toBe(defaultBusiness.name);
+  });
+
+  it("aceita datas do Supabase com offset ao mapear projetos", () => {
+    const mapped = fromProjectRow({
+      id: projectId,
+      business_id: businessId,
+      name: "Site teste",
+      slug: "site-teste-a83kd",
+      status: "preview_ready",
+      template_id: defaultBusiness.templateId,
+      style: defaultBusiness.style,
+      primary_color: defaultBusiness.primaryColor,
+      content: previewToProjectContent(defaultBusiness),
+      content_metadata: defaultBusiness.fieldMetadata,
+      published_url: null,
+      created_at: "2026-09-22T12:00:00+00:00",
+      updated_at: "2026-09-22T12:00:00+00:00",
+    });
+
+    expect(mapped.createdAt).toBe("2026-09-22T12:00:00+00:00");
   });
 });
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { databaseDateTimeSchema } from "./datetime";
 
 export const agentTypeSchema = z.enum(["lead_finder", "researcher", "website_builder", "sales", "qa", "deploy"]);
 export const agentRunStatusSchema = z.enum(["queued", "running", "completed", "failed", "cancelled"]);
@@ -49,8 +50,8 @@ export const agentRunInputSchema = z.object({
   input: agentPayloadSchema,
   output: agentPayloadSchema.nullable().default(null),
   error: z.string().max(5000).nullable().default(null),
-  startedAt: z.string().datetime().nullable().default(null),
-  finishedAt: z.string().datetime().nullable().default(null),
+  startedAt: databaseDateTimeSchema.nullable().default(null),
+  finishedAt: databaseDateTimeSchema.nullable().default(null),
 }).superRefine((run, context) => {
   const contract = agentContracts[run.agentType];
   const inputResult = contract.input.safeParse(run.input.data);

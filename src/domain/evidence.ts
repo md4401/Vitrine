@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { databaseDateTimeSchema } from "./datetime";
 
 export const dataSourceSchema = z.enum([
   "manual",
@@ -16,7 +17,7 @@ export const fieldEvidenceSchema = z.object({
   source: dataSourceSchema,
   confidence: z.number().min(0).max(1),
   verified: z.boolean(),
-  observedAt: z.string().datetime().optional(),
+  observedAt: databaseDateTimeSchema.optional(),
   note: z.string().max(500).optional(),
 });
 
